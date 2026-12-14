@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm"
 import { db } from "@/db"
 import { products } from "@/db/schema"
-
+import { cache } from "react"
 
 export async function createProduct(data : {name: string; price: number}){
     const [product] = await db.insert(products).values(data).returning()
@@ -16,7 +16,7 @@ export async function getProduct(id: number) {
 }
 
 
-export async function getProducts() {
+export const getProducts = cache(async () => {
   const productsList = await db.select().from(products)
   return productsList
-}
+})
