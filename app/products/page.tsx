@@ -1,4 +1,4 @@
-import {createProduct, getProducts} from "@/lib/products"
+import {createProduct, getProducts, deleteProduct} from "@/lib/products"
 
 export default async function Product() {
     const res = await fetch("https://fakestoreapi.com/products")
@@ -12,5 +12,11 @@ export default async function Product() {
         
     // }
     const products = await getProducts()
-    return <ul className="text-white">{products.map(p => <li key={p.price}>{p.name}</li>)}</ul>
+    return <ul className="text-white p-10">{products.map(p => <li key={p.price} className="flex gap-4 items-center">
+      <form action={deleteProduct.bind(null, p.id)} method="POST">
+        <input type="hidden" name="id" value={p.id}></input>
+        <button className="bg-red-500 text-white px-4 py-2 rounded">Delete</button>
+        {p.name}
+        </form> 
+        </li>)}</ul>
 }

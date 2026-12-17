@@ -1,3 +1,4 @@
+"use server"
 import { eq } from "drizzle-orm"
 import { db } from "@/db"
 import { products } from "@/db/schema"
@@ -16,7 +17,17 @@ export async function getProduct(id: number) {
 }
 
 
-export const getProducts = cache(async () => {
+// export const getProducts = cache(async () => {
+//   const productsList = await db.select().from(products)
+//   return productsList
+// })
+
+export const getProducts = async () => {
   const productsList = await db.select().from(products)
   return productsList
-})
+}
+
+export async function deleteProduct(id: number){
+  await db.delete(products).where(eq(products.id, id))
+  return 
+}
